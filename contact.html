@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Your Name" />
+  <meta name="description" content="Contact Alpenglow Resort to plan your perfect Swiss Alps getaway. Reach out with questions about accommodations, dining, spa services, and seasonal activities." />
+  <title>Alpenglow Resort | Contact</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1 class="logo"><a href="index.html">Alpengl<span class="logo-accent">o</span>w Resort</a></h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#">Accommodations</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img
+      src="images/swiss-sunset.jpg"
+      alt="Stunning alpine sunset over a mountain lake with pine forests and glowing orange clouds reflected in the still water"
+      class="hero-img"
+      width="710"
+      height="270"
+    />
+    <div class="hero-overlay">
+      <p class="hero-tagline">Get in Touch &nbsp;·&nbsp; We'd Love to Hear From You</p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main>
+
+    <section class="contact-section">
+
+      <!-- LEFT COLUMN: intro text + image -->
+      <div class="contact-info">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you! Whether you have questions about our accommodations, want to learn more about seasonal activities, or are ready to book your Swiss Alps escape, our team is here to help.</p>
+        <p>Fill out the form and we will get back to you as soon as possible. You can also reach us by phone or visit us in the heart of the Swiss Alps.</p>
+        <img
+          src="images/swiss-peak.jpg"
+          alt="Dramatic rocky Swiss alpine peak rising above pine forests with a clear glacial stream in the foreground"
+          width="350"
+          height="455"
+        />
+      </div>
+
+      <!-- RIGHT COLUMN: contact form -->
+      <div class="contact-form-wrap">
+        <form action="https://wp.zybooks.com/form-viewer.php" method="post">
+
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required />
+
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Your phone number" />
+
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="How can we help?" />
+
+          <fieldset>
+            <legend>Preferred Season to Visit</legend>
+            <label>
+              <input type="radio" name="season" value="winter" checked />
+              Winter
+            </label>
+            <label>
+              <input type="radio" name="season" value="summer" />
+              Summer
+            </label>
+          </fieldset>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us about your ideal visit..."></textarea>
+
+          <button type="submit">Send Message</button>
+
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Copyright &copy;2023 - Alpengl<span class="logo-accent">o</span>w Resort</p>
+    <p class="footer-note">This site is for educational purposes only</p>
+  </footer>
+
+</body>
+</html>

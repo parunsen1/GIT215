@@ -1,0 +1,490 @@
+/* ============================================================
+   CSS RESET — Meyer Web Reset
+   https://meyerweb.com/eric/tools/css/reset/
+   ============================================================ */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+body {
+  line-height: 1;
+}
+ol, ul {
+  list-style: none;
+}
+blockquote, q {
+  quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: '';
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-bg:         #faf9f7;
+  --color-text:       #2c2c2c;
+  --color-text-light: #6b6b6b;
+  --color-accent:     #8b6f47;
+  --color-accent-dark:#5c4a30;
+  --color-header-bg:  #ffffff;
+  --color-footer-bg:  #2c2c2c;
+  --color-footer-text:#d4cfc8;
+  --color-border:     #ddd8d0;
+  --color-input-bg:   #f4f2ee;
+
+  /* Typography — 3 choices each, cursive/serif/sans-serif fallbacks */
+  --font-display: 'Cormorant Garamond', 'Palatino Linotype', cursive;
+  --font-body:    'Jost', 'Gill Sans', sans-serif;
+
+  /* Spacing */
+  --spacing-xs:  0.5rem;
+  --spacing-sm:  1rem;
+  --spacing-md:  2rem;
+  --spacing-lg:  3.5rem;
+  --spacing-xl:  5rem;
+
+  /* Layout — fixed 1280px page width, centered */
+  --max-width: 1280px;
+  --border-radius: 2px;
+}
+
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Fixed-width page wrapper — centers all content at 1280px */
+body > * {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-header-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo — h1 inside header */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.logo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo a:hover {
+  color: var(--color-accent);
+}
+
+.logo-accent {
+  color: var(--color-accent);
+}
+
+/* Nav links */
+nav {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+nav a {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+nav a:hover,
+nav a.active,
+nav a:focus {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+  outline: none;
+}
+
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  max-height: 560px;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+}
+
+
+/* ============================================================
+   MAIN — SHARED
+   ============================================================ */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+
+/* ============================================================
+   INDEX PAGE — INTRO SECTION
+   ============================================================ */
+.intro {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--spacing-lg);
+}
+
+.intro h2 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0.02em;
+}
+
+.intro p {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  line-height: 1.8;
+}
+
+
+/* ============================================================
+   INDEX PAGE — CONTENT GROUPS (two-column image + text rows)
+   ============================================================ */
+.content-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Alternate: flip image to right side */
+.content-group.alt {
+  flex-direction: row-reverse;
+}
+
+.content-img-wrap {
+  flex: 0 0 45%;
+}
+
+.content-img-wrap img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.content-text {
+  flex: 1;
+}
+
+.content-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0.02em;
+}
+
+.content-text p {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  line-height: 1.85;
+}
+
+
+/* ============================================================
+   CONTACT PAGE — LAYOUT
+   ============================================================ */
+.contact-section {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+}
+
+/* LEFT: info + image */
+.contact-info {
+  flex: 0 0 38%;
+}
+
+.contact-info h2 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 0.02em;
+}
+
+.contact-info p {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  line-height: 1.85;
+  margin-bottom: var(--spacing-sm);
+}
+
+.contact-info img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin-top: var(--spacing-md);
+}
+
+/* RIGHT: form */
+.contact-form-wrap {
+  flex: 1;
+}
+
+
+/* ============================================================
+   CONTACT PAGE — FORM
+   ============================================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  margin-top: var(--spacing-sm);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+/* Focus — highlighted accent border + white bg */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.15);
+}
+
+/* Invalid — only shown after user interaction */
+input[type="text"]:not(:placeholder-shown):invalid,
+input[type="email"]:not(:placeholder-shown):invalid,
+input[type="tel"]:not(:placeholder-shown):invalid,
+textarea:not(:placeholder-shown):invalid {
+  border-color: #c0392b;
+  background-color: #fff8f7;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* Fieldset for radio buttons */
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 0.75rem 1rem;
+  margin-top: var(--spacing-sm);
+  background-color: var(--color-input-bg);
+}
+
+legend {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  padding: 0 0.4rem;
+}
+
+fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: var(--spacing-md);
+  margin-top: 0.5rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  accent-color: var(--color-accent);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+/* Submit button */
+button[type="submit"] {
+  margin-top: var(--spacing-md);
+  padding: 0.85rem 2.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  align-self: flex-start;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+}
+
+button[type="submit"]:focus {
+  outline: none;
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  box-shadow: 0 0 0 4px rgba(139, 111, 71, 0.3);
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  text-align: center;
+  padding: var(--spacing-md);
+  font-size: 1rem;
+  line-height: 2;
+}
+
+footer .logo-accent {
+  color: var(--color-accent);
+}
+
+.footer-note {
+  font-size: 1rem;
+  color: #888;
+}
